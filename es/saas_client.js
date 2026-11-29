@@ -18,6 +18,14 @@ window.addEventListener('DOMContentLoaded',()=>{
   let cast=document.createElement('button');cast.textContent='📺 Cast';cast.style='background:#0ea5e9;color:#000;border:none;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer';
   cast.onclick=()=>{if(window.PresentationRequest){new PresentationRequest([location.href]).start().catch(()=>document.documentElement.requestFullscreen());}else{document.documentElement.requestFullscreen();}};
   bar.appendChild(cast);
+    let sel=document.createElement('select');sel.style='background:#1e293b;color:#facc15;border:1px solid #facc15;padding:4px 6px;border-radius:6px;font-size:11px;font-weight:bold';
+  [['nl-NL','NL'],['en-US','EN'],['es-ES','ES'],['de-DE','DE'],['fr-FR','FR']].forEach(x=>{let o=document.createElement('option');o.value=x;o.textContent='🌐 '+x;sel.appendChild(o);});
+  if(location.pathname.includes('/es/'))sel.value='es-ES';
+  bar.appendChild(sel);
+  async function trText(txt,to){let sl=document.documentElement.lang||'auto';if(to.startsWith(sl))return txt;try{let r=await fetch('https://googleapis.com(txt.slice(0,500)));let d=await r.json();return d.map(x=>x).join('');}catch(e){return txt;}}
+  tts.onclick=async()=>{speechSynthesis.cancel();let out=await trText(document.body.innerText,sel.value);let u=new SpeechSynthesisUtterance(out);u.lang=sel.value;speechSynthesis.speak(u);};
   window.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='0')location.href=p+'index.html';if(e.key>='1'&&e.key<='8')location.href=p+ch[e.key-1][1];if(e.key.toLowerCase()=='p')location.href=p+'bestellen.html';});
 });
+
+
 
