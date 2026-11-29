@@ -1,0 +1,9 @@
+[
+  {"level":1,"kanaal":"CH1 Alien News","titel":"Ruimteschip & Aarde Live","shot":"game_assets/film1_alien_ufo/s001.mp4","fallback":"previews/testbeeld.mp4","keuzes":["👀 Kijk Live Uitzending","🎥 Doe Zelf Mee (Live Opname)"]},
+  {"level":2,"kanaal":"CH2 Nova & Kai","titel":"Cyber & Tech Portaal","shot":"game_assets/film2_toons_muse/s001.mp4","fallback":"previews/testbeeld.mp4","keuzes":["⚡ Hack het Signaal","📡 Zend Boodschap"]},
+  {"level":3,"kanaal":"CH3 Aura-9 & Rex","titel":"Deep Space Station","shot":"game_assets/film3_film2games_portaal/s001.mp4","fallback":"previews/testbeeld.mp4","keuzes":["🚀 Warp naar Sector 4","🛸 Scan Planeet"]},
+  {"level":4,"kanaal":"CH4 Dr. Vex & Jax","titel":"Quantum Lab","shot":"game_assets/film3_film2games_portaal/s002.mp4","fallback":"previews/testbeeld.mp4","keuzes":["🧪 Activeer Portaal","🔬 Analyseer Geluid"]},
+  {"level":5,"kanaal":"CH5 Zara & Orion","titel":"Limburg & Cultuur Dome","shot":"game_assets/film2_toons_muse/s002.mp4","fallback":"previews/testbeeld.mp4","keuzes":["🎭 Podium Op","✨ Lichtshow Starten"]},
+  {"level":6,"kanaal":"CH6 Arena Live","titel":"E-Sports & Action Hub","shot":"game_assets/film4_room7_finale/s001.mp4","fallback":"previews/testbeeld.mp4","keuzes":["🏆 Finaleronde","🔥 Boost naar Room 7"]},
+  {"level":7,"kanaal":"CH7 Studio Room 7","titel":"Recording Studio Finale (Guitar Hero x Idols)","shot":"game_assets/film4_room7_finale/s002.mp4","fallback":"previews/testbeeld.mp4","rollen":["👀 Publiek (Voor het Glas)","🎤 Microfoon (Idols Vocals)","🎸 Instrumenten (Guitar Hero)"]}
+]

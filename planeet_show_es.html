@@ -1,0 +1,124 @@
+﻿<!doctype html><html lang="es"><head><meta charset="utf-8"><title>AutoMathys CH8: 12 LIDERES MUNDIALES Y VIA LACTEA 2K HD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#01040f;color:#f8fafc;font-family:sans-serif}
+.top{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#090d16;border-bottom:1px solid #38bdf8;flex-wrap:wrap;gap:6px}
+.grid{display:grid;grid-template-columns:2.1fr 1fr;gap:12px;padding:12px;max-width:1600px;margin:auto}
+.box{background:#090d16;border:1px solid #1e293b;border-radius:12px;padding:12px}
+canvas{width:100%;aspect-ratio:16/9;background:#000;border:2px solid #38bdf8;border-radius:10px;display:block}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.pcard{background:#111827;border:1px solid #1f2937;border-radius:8px;padding:8px;font-size:12px}
+.lrow{display:flex;gap:6px;margin-top:5px}
+.lrow img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid #38bdf8}
+button,select,input{padding:6px 9px;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#fff;font-weight:bold;cursor:pointer;font-size:12px}
+.redbtn{background:#dc2626;border-color:#fca5a5}
+.chat{height:125px;overflow-y:auto;background:#020617;border:1px solid #334155;border-radius:6px;padding:6px;font-size:11px;margin-top:6px}
+</style></head><body>
+<div class="top">
+  <div><b style="color:#38bdf8">ðŸŒŒ CH8 â€¢ 12 LIDERES MUNDIALES Y VIA LACTEA 2K HD (2560Ã—1440 â€¢ 24/7)</b> <span id="timer" style="color:#facc15;margin-left:8px">Autopiloot: 84u 00m</span></div>
+  <div>
+    <button onclick="zoomVia Lactea('all')">ðŸŒŒ Via Lactea</button>
+    <button onclick="zoomVia Lactea('Tierra')">ðŸŒ Sector M</button>
+    <button onclick="zoomVia Lactea('mars')">ðŸ”´ Mars</button>
+    <button onclick="zoomVia Lactea('titan')">ðŸª Titan/Venus</button>
+    <button onclick="zoomVia Lactea('maan')">ðŸŒ• NPC-Maan</button>
+    <button onclick="toggleAutopilot()" style="background:#059669">ðŸ¤– 3,5d Auto</button>
+    <button class="redbtn" onclick="drukRodeKnop()">ðŸš¨ Boton Rojo</button>
+    <a href="tv_gids.html" style="color:#38bdf8;margin-left:6px;text-decoration:none">ðŸ“º TV Gids</a>
+  </div>
+</div>
+<div class="grid">
+  <div class="box">
+    <canvas id="univ" width="2560" height="1440"></canvas>
+    <div class="pgrid">
+      <div class="pcard"><b>ðŸŒ Planeet 1: Sector M (Tierra) - Leiders 1-4</b><div id="st-Tierra">Stabiliteit: 88% | Weer: Helder</div><div class="lrow"><img src="cast_fotos/Pim.png"><img src="cast_fotos/Nathalie.png"><img src="cast_fotos/Ronnie.png"><img src="cast_fotos/SpaceBoy.png"></div></div>
+      <div class="pcard"><b>ðŸ”´ Planeet 2: Mars Kolonie - Leiders 5-8</b><div id="st-mars">Atmosfeer: 64% | Phobos & Deimos</div><div class="lrow"><img src="cast_fotos/Zorg.png"><img src="cast_fotos/Vexa.png"><img src="cast_fotos/Pim.png"><img src="cast_fotos/Ronnie.png"></div></div>
+      <div class="pcard"><b>ðŸª Planeet 3: Titan / Venus Wolkstad - Leiders 9-12</b><div id="st-titan">Bewoonbaarheid: 57% | Wolkstad</div><div class="lrow"><img src="cast_fotos/Nathalie.png"><img src="cast_fotos/Vexa.png"><img src="cast_fotos/Zorg.png"><img src="cast_fotos/SpaceBoy.png"></div></div>
+      <div class="pcard"><b>ðŸŒ• Wereld 4: NPC-Maan (Onbeperkte Kijkers)</b><div id="st-maan">NPC-Mannetjes: 142 | Koepels: 19</div><div style="font-size:11px;color:#34d399;margin-top:6px">â— Alleen virtuele NPC-hulp bestuurd via kijkerschat</div></div>
+    </div>
+  </div>
+  <div class="box">
+    <b style="color:#38bdf8">ðŸ› PRIVÃ‰ LEIDERS-KAMER (12 WERELDLEIDERS)</b>
+    <div style="display:flex;gap:4px;margin-top:6px">
+      <select id="l-planeet"><option value="Tierra">Sector M: Tierra (1-4)</option><option value="mars">Mars (5-8)</option><option value="titan">Titan/Venus (9-12)</option></select>
+      <input id="l-cmd" placeholder="BestuursDecision..." style="flex:1">
+      <button onclick="stuurLeiderCmd()" style="background:#0284c7">Decision</button>
+    </div>
+    <div class="chat" id="l-chat"></div>
+    <b style="color:#10b981;display:block;margin-top:8px">ðŸŒ• WERELD 4: KIJKERS CHAT â†’ NPC-MANNETJES (ONBEPERKT)</b>
+    <div style="display:flex;gap:4px;margin-top:6px">
+      <input id="k-cmd" placeholder="Bijv. Bouw zonnekoepel op Sector 4..." style="flex:1">
+      <button onclick="stuurNpcCmd()" style="background:#059669">Bouw</button>
+    </div>
+    <div class="chat" id="k-chat"></div>
+    <b style="color:#facc15;display:block;margin-top:8px">ðŸ† TOP 10 OVERLEVINGS-LEADERBOARD</b>
+    <div id="lb" style="font-size:11px;margin-top:4px;line-height:1.5"></div>
+    <button onclick="stuurWeerVerslag()" style="width:100%;margin-top:8px;background:#7c3aed">ðŸ“¡ Stuur Live Via Lactea-Verslag naar Weerbericht (Nathalie/Pim)</button>
+  </div>
+</div>
+<script>
+const cv=document.getElementById("univ"),cx=cv.getContext("2d");
+let zoom="all",autoP=true,secOver=84*3600,ang=0;
+let st={Tierra:88,mars:64,titan:57,npc:142,geb:19};
+let lb=[{n:"Sector M Coalitie #1",u:84},{n:"Mars Terra-Team",u:79},{n:"Titan Zweefstad",u:72},{n:"NPC Maan-Bouwers",u:68}];
+const sterren=Array.from({length:450},()=>({x:Math.random()*2560,y:Math.random()*1440,r:Math.random()*2.5+0.5,a:Math.random()}));
+const npcs=Array.from({length:24},(_,i)=>({a:i*0.26,r:75+Math.random()*25,spd:0.01+Math.random()*0.01}));
+function zoomVia Lactea(z){zoom=z;}
+function toggleAutopilot(){autoP=!autoP;logL("3,5-dagen Autopiloot staat nu: "+(autoP?"AAN":"UIT"));}
+function drukRodeKnop(){st={Tierra:50,mars:40,titan:35,npc:50,geb:5};secOver=84*3600;logL("ðŸš¨ RODE RESET-KNOP! Alle planeten gereset naar startwTierran.");updUI();}
+function logL(m){const d=document.getElementById("l-chat");d.innerHTML="<div>â€¢ "+m+"</div>"+d.innerHTML;}
+function logK(m){const d=document.getElementById("k-chat");d.innerHTML="<div>â€¢ "+m+"</div>"+d.innerHTML;}
+function stuurLeiderCmd(){
+  const p=document.getElementById("l-planeet").value,c=document.getElementById("l-cmd").value.trim();if(!c)return;
+  st[p]=Math.min(100,Math.max(5,st[p]+(Math.random()>0.25?4:-6)));
+  logL("["+p.toUpperCase()+"] Decision: "+c+" -> Stabiliteit "+st[p]+"%");
+  document.getElementById("l-cmd").value="";updUI();
+}
+function stuurNpcCmd(){
+  const c=document.getElementById("k-cmd").value.trim();if(!c)return;
+  st.npc+=4;st.geb+=1;npcs.push({a:Math.random()*6.28,r:75+Math.random()*25,spd:0.015});
+  logK("NPC-mannetjes voeren uit: '"+c+"' (Koepels: "+st.geb+")");
+  document.getElementById("k-cmd").value="";updUI();
+}
+function stuurWeerVerslag(){
+  logL("ðŸ“¡ Via Lactea-weerverslag verzonden naar Kanaal 1-7 (Nathalie & Pim): Sector M "+st.Tierra+"%, Mars "+st.mars+"%, Titan "+st.titan+"%.");
+}
+function updUI(){
+  document.getElementById("st-Tierra").textContent="Stabiliteit: "+st.Tierra+"% | Sector M Weer: "+(st.Tierra>70?"Helder":"Stormfront");
+  document.getElementById("st-mars").textContent="Atmosfeer: "+st.mars+"% | Manen Phobos/Deimos actief";
+  document.getElementById("st-titan").textContent="Bewoonbaarheid: "+st.titan+"% | Wolkstad / Methaanzee";
+  document.getElementById("st-maan").textContent="NPC-Mannetjes: "+st.npc+" | Koepels: "+st.geb;
+  document.getElementById("lb").innerHTML=lb.slice(0,10).map((x,i)=>"<div>"+(i+1)+". <b>"+x.n+"</b> - "+x.u+" uur stabiel</div>").join("");
+}
+setInterval(()=>{if(autoP&&secOver>0)secOver--;const u=Math.floor(secOver/3600),m=Math.floor((secOver%3600)/60);document.getElementById("timer").textContent="Autopiloot: "+u+"u "+m+"m ("+(autoP?"AAN":"HANDMATIG")+")";},1000);
+function drawPlaneet(x,y,r,c1,c2,label,ring){
+  const g=cx.createRadialGradient(x-r*0.3,y-r*0.3,r*0.1,x,y,r);
+  g.addColorStop(0,c1);g.addColorStop(1,c2);
+  cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,6.28);cx.fill();
+  cx.strokeStyle="rgba(56,189,248,0.5)";cx.lineWidth=3;cx.stroke();
+  if(ring){cx.strokeStyle="rgba(250,204,21,0.45)";cx.lineWidth=10;cx.beginPath();cx.ellipse(x,y,r*1.65,r*0.38,-0.25,0,6.28);cx.stroke();}
+  cx.fillStyle="#fff";cx.font="bold 26px sans-serif";cx.textAlign="center";cx.fillText(label,x,y+r+38);
+}
+function draw(){
+  ang+=0.005;cx.fillStyle="#01040f";cx.fillRect(0,0,2560,1440);
+  sterren.forEach(s=>{cx.fillStyle="rgba(255,255,255,"+(0.4+Math.sin(ang*4+s.a)*0.4)+")";cx.fillRect(s.x,s.y,s.r,s.r);});
+  const sc=zoom==="all"?1:1.85;
+  cx.save();cx.translate(1280,720);cx.scale(sc,sc);
+  if(zoom==="Tierra")cx.translate(520,80);
+  if(zoom==="mars")cx.translate(0,80);
+  if(zoom==="titan")cx.translate(-520,80);
+  if(zoom==="maan")cx.translate(0,-300);
+  const mg=cx.createRadialGradient(0,0,20,0,0,900);
+  mg.addColorStop(0,"rgba(56,189,248,0.16)");mg.addColorStop(0.5,"rgba(124,58,237,0.08)");mg.addColorStop(1,"transparent");
+  cx.fillStyle=mg;cx.beginPath();cx.ellipse(0,0,950,340,ang*0.2,0,6.28);cx.fill();
+  drawPlaneet(-520,-80,95,"#38bdf8","#1e3a8a","Sector M: Tierra ("+st.Tierra+"%)",false);
+  drawPlaneet(0,-80,82,"#f87171","#7f1d1d","Mars ("+st.mars+"%)",false);
+  drawPlaneet(520,-80,90,"#fbbf24","#78350f","Titan / Venus ("+st.titan+"%)",true);
+  drawPlaneet(0,300,70,"#34d399","#064e3b","Wereld 4: NPC-Maan ("+st.npc+" NPC's)",false);
+  npcs.forEach(n=>{
+    n.a+=n.spd;const nx=Math.cos(n.a)*n.r,ny=300+Math.sin(n.a)*(n.r*0.55);
+    cx.fillStyle="#facc15";cx.beginPath();cx.arc(nx,ny,5,0,6.28);cx.fill();
+  });
+  cx.restore();requestAnimationFrame(draw);
+}
+updUI();draw();
+</script></body></html>

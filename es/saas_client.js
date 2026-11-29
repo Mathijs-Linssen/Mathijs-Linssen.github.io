@@ -1,0 +1,1 @@
+window.MWARE_API='https://battery-lexmark-church-homepage.trycloudflare.com';async function mwareCheck(k){let r=await fetch(window.MWARE_API+'/api/saas',{headers:{'X-AutoMathys-Key':k}});return await r.json();}
