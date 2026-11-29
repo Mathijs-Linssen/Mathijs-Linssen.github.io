@@ -1,10 +1,10 @@
-﻿<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoM@thys Filmmuziek & Series OST</title><script src="saas_client.js"></script></head>
+?<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AutoM@thys Filmmuziek & Series OST</title><script src="saas_client.js"></script></head>
 <body style="margin:0;background:#020617;color:#f8fafc;font-family:sans-serif">
 <div style="max-width:980px;margin:16px auto;padding:16px;background:#0f172a;border:1px solid #f59e0b;border-radius:16px">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-<div><b style="color:#f59e0b;font-size:18px">ðŸŽ¬ AUTOM@THYS FILMMUZIEK & HOOFDSERIES (OST)</b>
-<div style="font-size:12px;color:#fca5a5">ðŸ”’ Rechtenbescherming: Exclusief gecomponeerd voor onze films & series - rechten zijn NIET te koop in de Top 100.</div></div>
-<div><a href="index.html" style="color:#38bdf8;margin-right:10px;text-decoration:none">ðŸŽµ Top 100 (Losse Singles)</a><a href="tv_gids.html" style="color:#38bdf8;text-decoration:none">ðŸ“º TV Gids</a></div></div>
+<div><b style="color:#f59e0b;font-size:18px">🎬 AUTOM@THYS FILMMUZIEK & HOOFDSERIES (OST)</b>
+<div style="font-size:12px;color:#fca5a5">🔒 Rechtenbescherming: Exclusief gecomponeerd voor onze films & series - rechten zijn NIET te koop in de Top 100.</div></div>
+<div><a href="index.html" style="color:#38bdf8;margin-right:10px;text-decoration:none">🎵 Top 100 (Losse Singles)</a><a href="tv_gids.html" style="color:#38bdf8;text-decoration:none">📺 TV Gids</a></div></div>
 <audio id="ost-aud" controls style="width:100%;margin-bottom:12px"></audio>
 <div id="ost-list" style="display:grid;gap:10px"></div></div>
 <script src="catalog_data.js"></script>
@@ -12,9 +12,9 @@
 const list=document.getElementById("ost-list"),aud=document.getElementById("ost-aud");
 const items=(window.ROUTER_CATALOG||[]).filter(x=>x.type==="filmmuziek");
 list.innerHTML=items.map(m=>`<div style="padding:12px;background:#1e293b;border:1px solid #f59e0b;border-radius:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-<div><b style="color:#facc15;font-size:15px">${m.titel}</b> <span style="font-size:11px;background:#7f1d1d;color:#fecaca;padding:2px 8px;border-radius:999px">ðŸ”’ Rechten Niet Te Koop</span>
-<div style="font-size:13px;color:#38bdf8;margin-top:4px">ðŸŽ¬ Gebruikt in: <b>${m.film_serie}</b></div>
+<div><b style="color:#facc15;font-size:15px">${m.titel}</b> <span style="font-size:11px;background:#7f1d1d;color:#fecaca;padding:2px 8px;border-radius:999px">🔒 Rechten Niet Te Koop</span>
+<div style="font-size:13px;color:#38bdf8;margin-top:4px">🎬 Gebruikt in: <b>${m.film_serie}</b></div>
 <div style="font-size:11px;color:#94a3b8;margin-top:2px">${m.rechten}</div></div>
-<button onclick="aud.src='${m.bestand}';aud.play()" style="padding:8px 14px;background:#f59e0b;color:#000;border:none;border-radius:6px;font-weight:bold;cursor:pointer">â–¶ Beluister Score</button></div>`).join("");
+<button onclick="aud.src='${m.bestand}';aud.play()" style="padding:8px 14px;background:#f59e0b;color:#000;border:none;border-radius:6px;font-weight:bold;cursor:pointer">▶ Beluister Score</button></div>`).join("");
 </script></body></html>muziek\\</b> en noteer de filmnaam in <b>R:\\filmmuziek\\koppeling.json</b> - ze verschijnen hier automatisch met eigen rechtenbescherming!</div>`;
 </script></body></html>
