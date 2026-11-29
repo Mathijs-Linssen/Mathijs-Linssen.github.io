@@ -1,4 +1,4 @@
-﻿window.MWARE_API='https://battery-lexmark-church-homepage.trycloudflare.com';
+window.MWARE_API='https://battery-lexmark-church-homepage.trycloudflare.com';
 window.addEventListener('DOMContentLoaded',()=>{
   fetch(window.MWARE_API+'/api/ping',{method:'POST'}).catch(()=>{});
   let p=location.pathname.includes('/es/')?'../':'';
@@ -9,7 +9,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   document.body.appendChild(top);
   let ch=[['1:Gids','tv_gids.html'],['2:Top100','top100.html'],['3:Muziek','filmmuziek.html'],['4:Game2D','film2games.html'],['5:3D-8','film2games_3d.html'],['6:Holo','hologram.html'],['7:Regie','regiekamer.html'],['8:Show','planeet_show.html']];
   let bar=document.createElement('div');
-  bar.style='position:fixed;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(2,6,23,0.92);border:1px solid #38bdf8;padding:6px 10px;border-radius:12px;z-index:9999;display:flex;gap:5px;flex-wrap:wrap;justify-content:center;font-family:sans-serif';
+    bar.style='position:fixed;bottom:4px;left:50%;transform:translateX(-50%);background:rgba(2,6,23,0.95);border:1px solid #38bdf8;padding:4px 8px;border-radius:10px;z-index:9999;display:flex;gap:4px;flex-wrap:wrap;max-width:96vw;justify-content:center;font-family:sans-serif';
   bar.innerHTML='<a href='+p+'index.html style=color:#fff;background:#1e293b;padding:5px 8px;border-radius:6px;text-decoration:none;font-size:11px;font-weight:bold>0:HOME</a>'+ch.map(x=>'<a href='+p+x[1]+' style=color:#38bdf8;background:#0f172a;padding:5px 8px;border-radius:6px;text-decoration:none;font-size:11px;font-weight:bold>'+x[0]+'</a>').join('');
   document.body.appendChild(bar);
     let tts=document.createElement('button');tts.textContent='🔊 Lees voor';tts.style='background:#8b5cf6;color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer';
