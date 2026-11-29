@@ -1,1 +1,44 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Kanaal 8: 3D Sterrenstelsel & 12 Zetels</title><script src="https://cloudflare.com"></script><script src="saas_client.js"></script></head><body style="margin:0;overflow:hidden;background:#01040f;font-family:sans-serif"><div style="position:fixed;top:10px;left:12px;color:#38bdf8;font-weight:bold;z-index:9">KANAAL 8: 3D STERRENSTELSEL • 12 ZETELS & HOLOGRAM BOL <button onclick="freeze=!freeze" style="margin-left:8px;padding:6px 12px;background:#f59e0b;border:none;border-radius:6px;font-weight:bold">3s Freeze (F)</button></div><script>let freeze=false,sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,1000),ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(innerWidth,innerHeight);document.body.appendChild(ren.domElement);cam.position.set(0,7,14);cam.lookAt(0,1,0);let g=new THREE.BufferGeometry(),p=[];for(let i=0;i<2500;i++)p.push((Math.random()-0.5)*160,(Math.random()-0.5)*160,(Math.random()-0.5)*160);g.setAttribute("position",new THREE.Float32BufferAttribute(p,3));sc.add(new THREE.Points(g,new THREE.PointsMaterial({color:0x7dd3fc,size:0.25})));let tafel=new THREE.Mesh(new THREE.CylinderGeometry(5,5.2,0.4,48),new THREE.MeshBasicMaterial({color:0x0f172a,wireframe:true}));sc.add(tafel);let holo=new THREE.Mesh(new THREE.SphereGeometry(1.6,24,24),new THREE.MeshBasicMaterial({color:0x38bdf8,wireframe:true}));holo.position.y=2.6;sc.add(holo);for(let i=0;i<12;i++){let a=(i/12)*Math.PI*2,z=new THREE.Mesh(new THREE.BoxGeometry(0.8,1.2,0.8),new THREE.MeshBasicMaterial({color:i%2?0xfacc15:0x38bdf8}));z.position.set(Math.cos(a)*6.4,0.6,Math.sin(a)*6.4);z.lookAt(0,0.6,0);sc.add(z);}window.onkeydown=e=>{if(e.key.toLowerCase()=="f")freeze=!freeze;};function anim(){requestAnimationFrame(anim);if(!freeze){holo.rotation.y+=0.015;sc.rotation.y+=0.002;}ren.render(sc,cam);}anim();</script></body></html>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Kanaal 8 • 3D Melkweg Commandokamer</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{background:#02040a;overflow:hidden;font-family:system-ui,sans-serif;color:#f8fafc}
+#hud{position:fixed;top:14px;left:14px;background:rgba(15,23,42,0.72);backdrop-filter:blur(12px);border:1px solid rgba(56,189,248,0.35);padding:12px 16px;border-radius:14px;z-index:10;max-width:340px}
+#hud h1{font-size:14px;letter-spacing:1px;color:#38bdf8;margin-bottom:4px}#hud p{font-size:12px;color:#94a3b8;line-height:1.4}
+.btns{display:flex;gap:8px;margin-top:10px}.btn{background:#0f172a;color:#e2e8f0;border:1px solid #334155;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+.btn.act{background:#f59e0b;color:#000;border-color:#f59e0b}#seatInfo{margin-top:8px;font-size:12px;color:#facc15;font-weight:600}</style>
+<script src="https://cloudflare.com"></script>
+<script src="https://jsdelivr.net"></script></head><body>
+<div id="hud"><h1>KANAAL 8 • MELKWEG COMMANDOKAMER</h1><p>Sleep om 360° te draaien • Scroll/pinch om te zoomen • Klik een zetel of druk F voor 3s Freeze</p>
+<div class="btns"><button id="fBtn" class="btn" onclick="toggleFreeze()">3s Freeze (F)</button><button class="btn" onclick="camReset()">Reset Camera</button><a href="index.html" class="btn" style="text-decoration:none">Portal</a></div><div id="seatInfo">Actief: 12 Wereldleiders • Hologram Stabiel</div></div><script>
+const sc=new THREE.Scene();sc.fog=new THREE.FogExp2(0x02040a,0.012);
+const cam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,500);
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setSize(innerWidth,innerHeight);ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(ren.domElement);
+const ctrl=new THREE.OrbitControls(cam,ren.domElement);ctrl.enableDamping=true;ctrl.maxPolarAngle=Math.PI*0.48;ctrl.minDistance=5;ctrl.maxDistance=32;
+function camReset(){cam.position.set(0,8.5,15.5);ctrl.target.set(0,1.6,0);ctrl.update();}camReset();
+sc.add(new THREE.AmbientLight(0x1e293b,1.6));
+const coreLight=new THREE.PointLight(0x38bdf8,3.2,24);coreLight.position.set(0,3.2,0);sc.add(coreLight);
+const rimLight=new THREE.DirectionalLight(0xfacc15,0.9);rimLight.position.set(10,18,12);sc.add(rimLight);
+const sg=new THREE.BufferGeometry(),sp=[],scol=[];
+for(let i=0;i<3500;i++){const r=28+Math.random()*140,t=Math.random()*Math.PI*2,p=Math.acos(2*Math.random()-1);sp.push(r*Math.sin(p)*Math.cos(t),r*Math.cos(p),r*Math.sin(p)*Math.sin(t));const c=new THREE.Color().setHSL(0.55+Math.random()*0.15,0.8,0.65+Math.random()*0.3);scol.push(c.r,c.g,c.b);}
+sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));sg.setAttribute('color',new THREE.Float32BufferAttribute(scol,3));
+const stars=new THREE.Points(sg,new THREE.PointsMaterial({size:0.35,vertexColors:true,transparent:true,opacity:0.9}));sc.add(stars);
+const floor=new THREE.Mesh(new THREE.CylinderGeometry(11,11.5,0.3,64),new THREE.MeshStandardMaterial({color:0x090d16,metalness:0.85,roughness:0.25}));floor.position.y=-0.15;sc.add(floor);
+const table=new THREE.Mesh(new THREE.CylinderGeometry(4.6,4.8,0.22,64),new THREE.MeshStandardMaterial({color:0x0f172a,metalness:0.9,roughness:0.15}));table.position.y=0.95;sc.add(table);
+const holoGroup=new THREE.Group();holoGroup.position.y=2.85;sc.add(holoGroup);
+const coreGlobe=new THREE.Mesh(new THREE.SphereGeometry(1.35,48,48),new THREE.MeshStandardMaterial({color:0x0284c7,emissive:0x0369a1,emissiveIntensity:0.9,roughness:0.2,metalness:0.3}));holoGroup.add(coreGlobe);
+const wireGlobe=new THREE.Mesh(new THREE.SphereGeometry(1.42,28,28),new THREE.MeshBasicMaterial({color:0x7dd3fc,wireframe:true,transparent:true,opacity:0.35}));holoGroup.add(wireGlobe);
+const ring1=new THREE.Mesh(new THREE.TorusGeometry(2.05,0.025,16,96),new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:0.75}));ring1.rotation.x=Math.PI*0.38;holoGroup.add(ring1);
+const ring2=new THREE.Mesh(new THREE.TorusGeometry(2.35,0.018,16,96),new THREE.MeshBasicMaterial({color:0xfacc15,transparent:true,opacity:0.55}));ring2.rotation.y=Math.PI*0.32;holoGroup.add(ring2);
+const namen=['Sector 1: Terra','Sector 2: Luna','Sector 3: Mars','Sector 4: Europa','Sector 5: Titan','Sector 6: Venus','Sector 7: Orion','Sector 8: Vega','Sector 9: Sirius','Sector 10: Lyra','Sector 11: Nova','Sector 12: Aether'];
+const seats=[];
+for(let i=0;i<12;i++){const a=(i/12)*Math.PI*2,g=new THREE.Group();
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.55,0.5,24),new THREE.MeshStandardMaterial({color:0x1e293b,metalness:0.8,roughness:0.3}));base.position.y=0.25;g.add(base);
+  const pad=new THREE.Mesh(new THREE.BoxGeometry(0.95,0.16,0.9),new THREE.MeshStandardMaterial({color:0x0f172a,roughness:0.4}));pad.position.y=0.58;g.add(pad);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(0.92,1.15,0.16),new THREE.MeshStandardMaterial({color:0x1e293b,metalness:0.7,roughness:0.25}));back.position.set(0,1.15,0.38);g.add(back);
+  const led=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.08,0.05),new THREE.MeshBasicMaterial({color:i%3===0?0xfacc15:0x38bdf8}));led.position.set(0,1.62,0.29);g.add(led);
+  g.position.set(Math.cos(a)*6.2,0,Math.sin(a)*6.2);g.lookAt(0,0,0);g.rotateY(Math.PI);g.userData={naam:namen[i]};sc.add(g);seats.push(g);
+}
+let freeze=false;function toggleFreeze(){freeze=!freeze;const b=document.getElementById('fBtn');b.classList.toggle('act',freeze);document.getElementById('seatInfo').textContent=freeze?'⏸️ 3s HOLOGRAM FREEZE ACTIEF':'Actief: 12 Wereldleiders • Hologram Stabiel';}
+window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='f')toggleFreeze();if(e.key.toLowerCase()==='r')camReset();});
+window.addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
+function anim(){requestAnimationFrame(anim);ctrl.update();if(!freeze){coreGlobe.rotation.y+=0.006;wireGlobe.rotation.y-=0.004;ring1.rotation.z+=0.01;ring2.rotation.x-=0.008;stars.rotation.y+=0.0004;coreLight.intensity=2.8+Math.sin(Date.now()*0.004)*0.5;}ren.render(sc,cam);}anim();
+</script></body></html>
